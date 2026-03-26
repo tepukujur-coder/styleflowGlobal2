@@ -169,7 +169,59 @@
             }
           }, [bookingSalon, showPartner]);
 
-          const handleBookingSubmit = async (e) => {
+          const handleBookingSubmit = async (e) => {const handleSubmit = async (e) => {const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // YAHAN HAI ASLI CONNECTION
+    const webhookUrl = 'https://styleflow.app.n8n.cloud/webhook/global-booking';
+
+    try {
+        const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData) // Jo form ka data hai
+        });
+
+        if (response.ok) {
+            setStep('success'); // Isse screen par "Success" dikhega
+            console.log("Data sent to n8n successfully!");
+        } else {
+            alert("n8n connection error!");
+        }
+    } catch (error) {
+        console.error("Connection Failed:", error);
+        alert("Network Error: Check if n8n is active.");
+    } finally {
+        setIsSubmitting(false);
+    }
+};
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // YAHAN HAI ASLI CONNECTION
+    const webhookUrl = 'https://styleflow.app.n8n.cloud/webhook/global-booking';
+
+    try {
+        const response = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData) // Jo form ka data hai
+        });
+
+        if (response.ok) {
+            setStep('success'); // Isse screen par "Success" dikhega
+            console.log("Data sent to n8n successfully!");
+        } else {
+            alert("n8n connection error!");
+        }
+    } catch (error) {
+        console.error("Connection Failed:", error);
+        alert("Network Error: Check if n8n is active.");
+    } finally {
+        setIsSubmitting(false);
+    }
+};
             e.preventDefault();
             if (step === 1) return setStep(2);
             setIsSubmitting(true);
